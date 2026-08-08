@@ -392,3 +392,147 @@ export async function PUT(req:NextRequest, {params}:RouteContext)
 
 
 }
+
+
+
+/**
+
+* @api {delete} /api/movies/:movie_id Delete a Movie
+* @apiName DeleteMovie
+* @apiGroup Movies
+*
+* @apiDescription
+* Deletes a specific movie from the database using its unique movie_id.
+*
+* The endpoint validates:
+*
+* * If the movie_id is provided
+* * If a movie exists with the provided movie_id
+* * If the movie can be successfully deleted
+*
+* The MovieModel handles the validation of whether the movie exists
+* and throws an AppError if the movie cannot be found or deleted.
+*
+*
+* @apiParam (URL Path) {Number} movie_id
+* The unique identifier of the movie you want to delete.
+*
+*
+* @apiSuccess (202 Accepted) {String} message
+* Success message indicating that the movie was deleted successfully.
+*
+* @apiSuccess (202 Accepted) {Object} MovieModel
+* The result returned by the database after the deletion.
+*
+* @apiSuccessExample {json} Success Response (202):
+* {
+* "message": "Success",
+* "MovieModel": {
+* ```
+  "changes": 1,
+  ```
+* ```
+  "lastInsertRowid": 0
+  ```
+* }
+* }
+*
+*
+* @apiError (400 Bad Request) {String} message
+* It is returned when the movie_id is missing from the request URL.
+*
+* @apiErrorExample {json} Missing movie_id (400):
+* {
+* "message": "Please provide an id"
+* }
+*
+*
+* @apiError (404 Not Found) {String} message
+* It is returned when no movie exists with the provided movie_id.
+*
+* @apiErrorExample {json} Movie Not Found (404):
+* {
+* "message": "The movie you are looking for does not exist"
+* }
+*
+*
+* @apiError (500 Internal Server Error) {String} message
+* It is returned when an unexpected server error occurs or
+* when the deletion fails.
+*
+* @apiErrorExample {json} Deletion Failed (500):
+* {
+* "message": "Deletion failed"
+* }
+*
+* @apiErrorExample {json} Internal Server Error (500):
+* {
+* "message": "Internal server error"
+* }
+*
+*
+* @apiExample Example Request:
+* DELETE http://localhost:3000/api/movies/1
+*
+*
+* @apiNotes
+*
+* * The movie_id is retrieved from the URL path.
+* * The endpoint delegates the deletion operation to the MovieModel class.
+* * The MovieModel first verifies that the movie exists using GetMovieById().
+* * If the movie does not exist, the MovieModel throws an AppError with
+* status code 404.
+* * If the deletion fails, the MovieModel throws an AppError with
+* status code 500.
+* * AppError exceptions thrown by the MovieModel are caught and returned
+* using their corresponding HTTP status code.
+  */
+
+
+//delete movie endpoint
+export async function DELETE(req:NextRequest,{params}:RouteContext)
+{
+
+    //try-catch for error handling
+    try
+    {
+
+        //get the params from the URL
+    const resolvedParams = await params;
+
+    //get the id from the params
+    const id =  resolvedParams.movie_id;
+
+
+    //Return an error message if Id has not been provided
+    if(!id)
+    {
+        return NextResponse.json({message:'Please provide an id'},{status:400});
+    }
+
+    //if id has been provided, creating an object from MovieModel
+    const movie = new MovieModel();
+
+    //execute the DB query and delegate the result into an object
+   const delete_movie = await movie.DeleteMovie(id);
+
+    //THE BACKEND handles the error if movie does not exist
+
+    //return a success respond if all goes well
+    return NextResponse.json({message:`Success`,MovieModel:delete_movie},{status:202});
+
+
+    }catch(e)
+    {
+        //catch all the errors coming from backend
+        if(e instanceof AppError)
+        {
+            return NextResponse.json({message:e.message},{status:e.statusCode});
+        }
+
+        //return the server error
+         return NextResponse.json({message:`Internal server error`},{status:500});
+
+    }
+
+}
