@@ -321,6 +321,33 @@ public DeleteMovie(movie_id:number)
 
 }
 
+
+
+//search movie by title method
+public SearchMovieByTitle(title:string)
+{
+
+      //create a DB object if connection is active, else the helper method below will return an error
+    const database = this.GetDataBase();
+
+
+    //format the title (First letter == Capital and the other lowercase)
+   let formattedTitle = this.FormatText(title);
+
+   //execute the query
+   const movies = database.prepare(`Select *FROM movies where title LIKE ?`).all(`%${formattedTitle}%`);
+
+   //return an error message if movie does not exist
+   if(movies.length === 0)
+   {
+     throw new AppError(`The movie ${formattedTitle} does not exist`,400);
+   }
+
+   //if all goes well return the movie
+   return movies;
+
+}
+
     //helper method to return an error message if system cannot establish db conneciton
     private  isConnected(): Boolean
     {
@@ -346,6 +373,9 @@ public DeleteMovie(movie_id:number)
         return db!;//return the database if connction has been established
 
     }
+
+
+
 
 
 
