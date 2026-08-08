@@ -164,6 +164,128 @@ class MovieModel {
 
     }
 
+
+    //Update movie method
+public UpdateMovie(
+    movie_id: number,
+    category_id: number,
+    title: string,
+    director: string,
+    date: string,
+    plot: string,
+    genre: string,
+    image: string
+)
+{
+    //create a DB object if connection is active, else the helper method below will return an error
+    const database = this.GetDataBase();
+
+    //return an error message if the movie does not exist. MovieExists() function queries the DB to search for the movie
+    if(!this.MovieExists(movie_id))
+    {
+        throw new AppError(`The movie you are looking for does not exist`,404);
+    }
+
+
+    //validate if the genre matches with a category_id from DB
+    if(!this.Validate_CategoryId_Match_Genre(category_id, genre))
+    {
+        throw new AppError("The category/genre you are looking for does not exist",404);
+    }
+
+
+    //validate that title is not duplicated
+    const duplicated_tile = database
+        .prepare('Select *FROM movies where title = ? and id !=?')
+        .get(title,movie_id);
+
+
+    //return an error message if title is duplicated
+    if(duplicated_tile)
+    {
+        throw new AppError("There's another movie with the same title",409);
+    }
+
+
+    //capitalize title,director,genre first letters
+    const formattedTitle = this.FormatText(title);
+    const formattedDirector = this.FormatText(director);
+    const formattedGenre = this.FormatText(genre);
+
+
+    //create an object to delegate the query
+    const update_movie = database
+        .prepare(`Update movies set category_id =?, title =?, director =?, date =?, plot=?, genre=?,image=? where id = ?`)
+        .run(
+            category_id,
+            formattedTitle,
+            formattedDirector,
+            date,
+            plot,
+            formattedGenre,
+            image,
+            movie_id
+        );
+
+
+    //if all goes well return the update_movie object
+    return update_movie;
+}
+
+
+//create a helper method to search if category match genre, since it's going to be used from update and create movie method
+private Validate_CategoryId_Match_Genre(
+    category_id: number,
+    genre: string
+): Boolean
+{
+    //create a DB object if connection is active, else the helper method below will return an error
+    const database = this.GetDataBase();
+
+
+    //search if category id exists and genre matches with a category name. category needs to has a correct category id + category_name, otherwise user will retrieve an error message
+    const category_exists = database
+        .prepare('Select *FROM categories where id = ? and category_name = ?')
+        .get(category_id,genre);
+
+
+    //return an error message if category id does not exists
+    if(!category_exists)
+    {
+        return false;
+    }
+    else
+    {
+        return true; //return true if category exists
+    }
+}
+
+
+//method to capitalize movie's first letter and keep the rest lowercase
+private FormatText(text:string)
+{
+    return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();//capitalizing the first letter
+}
+
+
+//helper method to validate if movie exist or not
+private MovieExists(movie_id:number):Boolean
+{
+    //create a DB object if connection is active, else the helper method below will return an error
+    const database = this.GetDataBase();
+
+    //validate that movie exists
+    const movie_exists = database
+        .prepare('SELECT * FROM movies WHERE id = ?')
+        .get(movie_id);
+
+    if (!movie_exists) {
+        return false; //return false if no movie matches with the given id
+    }
+
+    return true;//return true if movie exists
+}
+
     //helper method to return an error message if system cannot establish db conneciton
     private  isConnected(): Boolean
     {
