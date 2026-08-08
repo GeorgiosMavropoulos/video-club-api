@@ -35,6 +35,155 @@ interface RouteContext {
 
 
 
+/**
+
+* @api {get} /api/movies/:movie_id Get a Movie by ID
+* @apiName GetMovieById
+* @apiGroup Movies
+*
+* @apiDescription
+* Retrieves a specific movie from the database using its unique movie_id.
+*
+* The endpoint validates:
+*
+* * If the movie_id is provided
+* * If a movie exists with the provided movie_id
+*
+* If the movie does not exist, the MovieModel throws an AppError
+* which is caught by the endpoint and returned with the appropriate
+* HTTP status code.
+*
+*
+* @apiParam (URL Path) {Number} movie_id
+* The unique identifier of the movie you want to retrieve.
+*
+*
+* @apiSuccess (200 OK) {String} message
+* Success message indicating that the movie was retrieved successfully.
+*
+* @apiSuccess (200 OK) {Object} MovieModel
+* The movie object retrieved from the database.
+*
+* @apiSuccessExample {json} Success Response (200):
+* {
+* "message": "Success",
+* "MovieModel": {
+* ```
+  "id": 1,
+  ```
+* ```
+  "category_id": 3,
+  ```
+* ```
+  "title": "Watchmen",
+  ```
+* ```
+  "director": "Zack Snyder",
+  ```
+* ```
+  "date": "2009",
+  ```
+* ```
+  "plot": "In a version of 1985 where superheroes exist, the murder of a colleague sends active vigilante Rorschach on the trail of a conspiracy.",
+  ```
+* ```
+  "genre": "Action",
+  ```
+* ```
+  "image": "/uploads/watchmen.jpeg"
+  ```
+* }
+* }
+*
+*
+* @apiError (400 Bad Request) {String} message
+* It is returned when the movie_id is missing from the request URL.
+*
+* @apiErrorExample {json} Missing movie_id (400):
+* {
+* "message": "Please provide an id"
+* }
+*
+*
+* @apiError (404 Not Found) {String} message
+* It is returned when no movie exists with the provided movie_id.
+*
+* @apiErrorExample {json} Movie Not Found (404):
+* {
+* "message": "The movie you are looking for does not exist"
+* }
+*
+*
+* @apiError (500 Internal Server Error) {String} message
+* It is returned when an unexpected server error occurs.
+*
+* @apiErrorExample {json} Internal Server Error (500):
+* {
+* "message": "Internal server error"
+* }
+*
+*
+* @apiExample Example Request:
+* GET http://localhost:3000/api/movies/1
+*
+*
+* @apiNotes
+*
+* * The movie_id is retrieved from the URL path.
+* * The endpoint delegates the database query to the MovieModel class.
+* * The MovieModel handles the validation of whether the requested movie exists.
+* * AppError exceptions thrown by the MovieModel are caught and returned
+* using their corresponding HTTP status code.
+* * The endpoint returns HTTP 200 when the movie is successfully retrieved.
+    */
+
+//GET movie by id endpoint
+export async function GET(req:NextRequest,{params}:RouteContext)
+{
+
+    //try-catch to implement error handling
+    try
+    {
+        //get the params from the URL
+    const resolvedParams = await params;
+
+    //get the id from the params
+    const id =  resolvedParams.movie_id;
+
+
+    //Return an error message if Id has not been provided
+    if(!id)
+    {
+        return NextResponse.json({message:'Please provide an id'},{status:400});
+    }
+
+    //if id has been provided, creating an object from MovieModel
+    const movie = new MovieModel();
+
+    //execute the DB query and delegate the result into an object
+   const retrieved_movie = await movie.GetMovieById(id);
+
+    //THE BACKEND handles the error if movie does not exist
+
+    //return a success respond if all goes well
+    return NextResponse.json({message:`Success`,MovieModel:retrieved_movie},{status:200});
+
+    }catch(e)
+    {
+        //catch all the errors coming from backend
+        if(e instanceof AppError)
+        {
+            return NextResponse.json({message:e.message},{status:e.statusCode});
+        }
+
+        //return the server error
+         return NextResponse.json({message:`Internal server error`},{status:500});
+
+    }
+    
+
+}
+
 
 /**
 

@@ -181,7 +181,7 @@ public UpdateMovie(
     const database = this.GetDataBase();
 
     //return an error message if the movie does not exist. MovieExists() function queries the DB to search for the movie
-    if(!this.MovieExists(movie_id))
+    if(!this.GetMovieById(movie_id))
     {
         throw new AppError(`The movie you are looking for does not exist`,404);
     }
@@ -268,22 +268,30 @@ private FormatText(text:string)
 }
 
 
-//helper method to validate if movie exist or not
-private MovieExists(movie_id:number):Boolean
+
+//create a method to retrieve a movie from DB based on its id
+public GetMovieById(movie_id:number)
 {
-    //create a DB object if connection is active, else the helper method below will return an error
+
+   //create a DB object if connection is active, else the helper method below will return an error
     const database = this.GetDataBase();
 
-    //validate that movie exists
-    const movie_exists = database
+    
+    //send the query to retrieve the movie
+    const movie = database
         .prepare('SELECT * FROM movies WHERE id = ?')
         .get(movie_id);
 
-    if (!movie_exists) {
-        return false; //return false if no movie matches with the given id
+    //return an error message if movie does not exist
+    if(!movie)
+    {
+        throw new AppError(`The movie you are looking for does not exist`,404);
+            
     }
 
-    return true;//return true if movie exists
+    //return the movie if the query found it
+    return movie;
+
 }
 
     //helper method to return an error message if system cannot establish db conneciton
@@ -313,7 +321,7 @@ private MovieExists(movie_id:number):Boolean
     }
 
 
-    //insert into database a movie method
+
 
 }
 
