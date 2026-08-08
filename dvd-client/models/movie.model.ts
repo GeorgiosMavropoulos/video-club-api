@@ -294,6 +294,33 @@ public GetMovieById(movie_id:number)
 
 }
 
+
+
+//delete movie by id method
+public DeleteMovie(movie_id:number)
+{
+     //create a DB object if connection is active, else the helper method below will return an error
+    const database = this.GetDataBase();
+
+
+    //validate that a movie with the given id actually exists
+   this.GetMovieById(movie_id)
+    
+        //execute the query
+        const statement = database.prepare('Delete FROM movies where id = ?').run(movie_id);
+
+        //return an error message if query fails
+        if(statement.changes === 0)
+        {
+            throw new AppError('Deletion failed',204);
+
+          
+        }
+      //else return the statement
+            return statement;
+
+}
+
     //helper method to return an error message if system cannot establish db conneciton
     private  isConnected(): Boolean
     {
