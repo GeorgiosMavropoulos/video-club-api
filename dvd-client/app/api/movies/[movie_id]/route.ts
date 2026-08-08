@@ -33,6 +33,142 @@ interface RouteContext {
   params: Promise<{ movie_id: number;}>
 }
 
+
+
+
+/**
+
+* @api {put} /api/movies/:movie_id Update a Movie
+* @apiName UpdateMovie
+* @apiGroup Movies
+*
+* @apiDescription
+* Updates an existing movie using its unique movie_id.
+*
+* The endpoint validates:
+*
+* * If the movie_id is provided
+* * If all required movie fields are provided
+* * If the movie exists
+* * If the provided category_id matches the provided genre
+* * If another movie already has the same title
+*
+* The movie title, director and genre are formatted so that the first
+* letter is uppercase and the remaining letters are lowercase.
+*
+*
+* @apiParam (URL Path) {Number} movie_id
+* The unique identifier of the movie you want to update.
+*
+*
+* @apiBody {Number} category_id
+* The unique identifier of the category.
+*
+* @apiBody {String} title
+* The title of the movie.
+*
+* @apiBody {String} director
+* The director of the movie.
+*
+* @apiBody {String} date
+* The release date/year of the movie.
+*
+* @apiBody {String} plot
+* The plot/description of the movie.
+*
+* @apiBody {String} genre
+* The genre of the movie. The genre must match the category_name
+* associated with the provided category_id.
+*
+* @apiBody {String} image
+* The path or URL of the movie image.
+*
+*
+* @apiSuccess (200 OK) {String} message
+* Success message indicating that the movie was updated.
+*
+* @apiSuccessExample {json} Success Response (200):
+* {
+* "message": "Success, the movie Watchmen has been updated",
+* "MovieModel": {
+* ```
+  "changes": 1,
+  ```
+* ```
+  "lastInsertRowid": 0
+  ```
+* }
+* }
+*
+*
+* @apiError (400 Bad Request) {String} message
+* It is returned when one or more required movie fields are missing.
+*
+* @apiErrorExample {json} Missing movie field (400):
+* {
+* "message": "Please provide all movie fields"
+* }
+*
+*
+* @apiError (404 Not Found) {String} message
+* It is returned when the movie does not exist or when the
+* category_id does not match the provided genre.
+*
+* @apiErrorExample {json} Movie Not Found (404):
+* {
+* "message": "The movie you are looking for does not exist"
+* }
+*
+* @apiErrorExample {json} Category/Genre Not Found (404):
+* {
+* "message": "The category/genre you are looking for does not exist"
+* }
+*
+*
+* @apiError (409 Conflict) {String} message
+* It is returned when another movie already exists with the
+* same title.
+*
+* @apiErrorExample {json} Duplicate Movie Title (409):
+* {
+* "message": "There's another movie with the same title"
+* }
+*
+*
+* @apiError (500 Internal Server Error) {String} message
+* It is returned when an unexpected server error occurs.
+*
+* @apiErrorExample {json} Internal Server Error (500):
+* {
+* "message": "Internal server error"
+* }
+*
+*
+* @apiExample Example Request:
+* PUT http://localhost:3000/api/movies/1
+*
+* Request Body:
+* {
+* "category_id": 3,
+* "title": "Watchmen",
+* "director": "Zack Snyder",
+* "date": "2009",
+* "plot": "In a version of 1985 where superheroes exist, the murder of a colleague sends active vigilante Rorschach on the trail of a conspiracy.",
+* "genre": "Action",
+* "image": "/uploads/watchmen.jpeg"
+* }
+*
+*
+* @apiNotes
+*
+* * The movie_id is retrieved from the URL path.
+* * The remaining movie information is retrieved from the request body.
+* * The endpoint delegates validation and database operations to the MovieModel class.
+* * AppError exceptions thrown by the MovieModel are caught and returned
+* using their corresponding HTTP status code.
+* * The endpoint returns HTTP 200 when the movie is successfully updated.
+    */
+
 //create PUT endpoint to update the movie. The most errors are being caught in backend end being returned inside the catch block
 
 export async function PUT(req:NextRequest, {params}:RouteContext)
