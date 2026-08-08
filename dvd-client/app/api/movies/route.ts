@@ -90,12 +90,12 @@ type MovieBody = {
 export async function GET(req:NextRequest)
 {
 
-    //create a movie model object
-    const movie_obj = new MovieModel()
+   
     //try-catch to handle errors
     try
     {
-
+           //create a movie model object
+    const movie_obj = new MovieModel()
       
         //create the statement. Backend handles all the errors and catch block returns them
         const movies = await movie_obj.GetAllMovies(); //retrieve all movies
@@ -122,6 +122,110 @@ export async function GET(req:NextRequest)
     }
 
 }
+
+
+
+/**
+
+* @api {post} /api/movies Create a new Movie
+* @apiName CreateMovie
+* @apiGroup Movies
+*
+* @apiDescription
+* Creates a new movie in the `movies` table.
+*
+* The endpoint validates that all required movie fields are provided.
+* The movie creation process also validates:
+* * Whether the specified category exists and matches the provided genre.
+* * Whether another movie already exists with the same title.
+*
+* @apiBody {Number} category_id
+* The ID of the category associated with the movie.
+*
+* @apiBody {String} title
+* The title of the movie.
+*
+* @apiBody {String} director
+* The director of the movie.
+*
+* @apiBody {String} date
+* The release date/year of the movie.
+*
+* @apiBody {String} plot
+* A description of the movie's plot.
+*
+* @apiBody {String} genre
+* The genre of the movie. It must match the category associated with `category_id`.
+*
+* @apiBody {String} image
+* The path or URL of the movie's image.
+*
+* @apiSuccess (201 Created) {String} message
+* Success message indicating that the movie was created.
+*
+* @apiSuccess (201 Created) {Object} MovieModel
+* The result returned after creating the movie.
+*
+* @apiSuccessExample {json} Success Response:
+* {
+* "message": "Success, movie created",
+* "MovieModel": {
+* ```
+  "changes": 1,
+  ```
+* ```
+  "lastInsertRowid": 1
+  ```
+* }
+* }
+*
+* @apiError (400 Bad Request) {String} message
+* Returned when one or more required movie fields are missing.
+*
+* @apiErrorExample {json} Missing Fields:
+* {
+* "message": "Please provide all movie fields"
+* }
+*
+* @apiError (404 Not Found) {String} message
+* Returned when the provided category does not exist or the genre
+* does not match the specified category.
+*
+* @apiErrorExample {json} Category Not Found:
+* {
+* "message": "The category does not exist"
+* }
+*
+* @apiError (409 Conflict) {String} message
+* Returned when another movie with the same title already exists.
+*
+* @apiErrorExample {json} Duplicate Movie:
+* {
+* "message": "There's another movie with the same title"
+* }
+*
+* @apiError (500 Internal Server Error) {String} message
+* Returned when an unexpected server or database error occurs.
+*
+* @apiErrorExample {json} Internal Server Error:
+* {
+* "message": "Internal Server Error"
+* }
+*
+* @apiExample {json} Example Request:
+* POST /api/movies
+*
+* {
+* "category_id": 3,
+* "title": "Watchmen",
+* "director": "Zack Snyder",
+* "date": "2009",
+* "plot": "In a version of 1985 where superheroes exist...",
+* "genre": "Action",
+* "image": "/uploads/watchmen.jpeg"
+* }
+  */
+
 
 //endpoint to create a movie
 export async function POST(req:NextRequest)
