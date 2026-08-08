@@ -13,7 +13,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import AppError from '@/errors/AppError';
 import MovieModel from '@/models/movie.model';
 
-
 //create a type of movie body since I am going to need it to create the PUT endpoint
 type MovieBody = {
     movie_id:number;
