@@ -1,12 +1,7 @@
 //this file contains the code to create a movie card component
-
-
-//import use state 
-
 'use server';
 
-
-//create a movie Props interface
+//create a movie props object
 interface MovieProps
 {
     title:string;
@@ -15,8 +10,11 @@ interface MovieProps
     plot:string;
     genre:string;
     image:string;
-
 }
+
+
+
+
 
 //create the component function
 export default function MovieCard({title,director,date,plot,genre,image}:MovieProps)
