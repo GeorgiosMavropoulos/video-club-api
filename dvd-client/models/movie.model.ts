@@ -6,6 +6,12 @@ import AppError from '@/errors/AppError';
 
 //this file contains movie's model methods in order not to execute queries directly from the api
 
+
+interface Categories { //I use this interface since I have to declare the categories properties into some methods which interact with the DB tables
+    id: number;
+    category_name: string;
+}
+
 class MovieModel {
 
    //declare properties
@@ -347,6 +353,53 @@ public SearchMovieByTitle(title:string)
    return movies;
 
 }
+
+
+//method to retrieve all movies belonging to a category
+public GetMoviesByCategory(category_name:string)
+{
+    //create a DB object if connection is active, else the helper method below will return an error
+    const database = this.GetDataBase();
+
+    //format category name
+    const formattedCategoryName = this.FormatText(category_name);
+
+    //validate that this category exists
+    const category_exists = database
+        .prepare('SELECT * FROM categories WHERE category_name = ?')
+        .get(formattedCategoryName) as Categories | undefined;
+
+    //return an error message if category does not exist
+    if(!category_exists)
+    {
+        throw new AppError(
+            `The category ${formattedCategoryName} does not exist`,
+            404
+        );
+    }
+
+    //match category_name with category_id since movies table stores category_id and not category_name
+    const category_id = category_exists.id;
+
+    //if category exists retrieve all movies under the specific category
+    const retrieve_movies = database
+        .prepare('SELECT * FROM movies WHERE category_id = ?')
+        .all(category_id);
+
+    //return an error message if no movie exists under this category
+    if(retrieve_movies.length === 0)
+    {
+        throw new AppError(
+            `Currently there aren't any movies in category: ${formattedCategoryName}`,
+            400
+        );
+    }
+
+    //if at least one movie exists return it
+    return retrieve_movies;
+}
+
+
 
     //helper method to return an error message if system cannot establish db conneciton
     private  isConnected(): Boolean
