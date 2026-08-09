@@ -1,0 +1,1 @@
+//this file contains all the methods to fetch all movie endpoints from the API
