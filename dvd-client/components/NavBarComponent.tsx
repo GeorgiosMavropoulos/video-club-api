@@ -14,8 +14,10 @@ import Link from 'next/link';
 import Categories from "@/models/categories.model";
 import { useRouter } from "next/navigation"; //import useRouter to change the url without reloading the page
 
-//import movie model
-import MovieModel from "@/models/movie.model";
+
+//import search bar component
+import SearchBar from "./SearchBarComponent";
+
 
 
 //create the navbar component
@@ -34,14 +36,6 @@ function GetClickedCategory(category_name:string)
 
 
 
-
-//function to push movie title in the url in order to find a movie by its title 
-function GetMovieTitleFromSearchBar(title:string)
-{
-    const title_in_url = router.push(`/?title=${encodeURIComponent(title)}`);
-
-    return title_in_url;//return the title
-}
 
 
 const router = useRouter();//create an object to delegate useRouter module
@@ -133,38 +127,8 @@ const router = useRouter();//create an object to delegate useRouter module
         </div>
 
         {/* Desktop search */}
-        <div className="hidden shrink-0 lg:block">
-          <div className="flex items-center rounded-xl border border-white/10 bg-slate-800/80 px-4 py-2.5 transition-all duration-200 focus-within:border-amber-400/50 focus-within:ring-2 focus-within:ring-amber-400/10">
+        <SearchBar variant="desktop"/>
 
-            <svg
-              className="mr-2 h-5 w-5 text-zinc-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="m21 21-4.35-4.35m2.1-5.4a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
-              />
-            </svg>
-
-            <input
-              type="text"
-              placeholder="Search movies..."
-               value={title} onChange={(e) => setTitle(e.target.value)}
-              className="w-56 bg-transparent text-base font-medium text-white outline-none placeholder:text-zinc-500"
-            />
-                <button
-                    type="button"
-                     onClick={()=> {GetMovieTitleFromSearchBar(title); setMenuOpen(false); }}
-                    className="ml-3 rounded-lg bg-amber-400 px-4 py-2 text-sm font-black uppercase tracking-wide text-zinc-950 transition-all duration-200 hover:bg-amber-300 active:scale-95"
-                >
-                    Search
-                </button>
-          </div>
-        </div>  
         {/* Mobile hamburger */}
         <button
           onClick={() => setMenuOpen(!isMenuOpen)}
@@ -194,39 +158,7 @@ const router = useRouter();//create an object to delegate useRouter module
         <div className="border-t border-white/10 bg-slate-900 px-4 py-4 shadow-xl md:hidden">
 
           {/* Mobile search */}
-          <div className="mb-4 flex items-center rounded-xl border border-white/10 bg-slate-800/80 px-3 py-3 focus-within:border-amber-400/50">
-
-            <svg
-              className="mr-2 h-5 w-5 text-zinc-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="m21 21-4.35-4.35m2.1-5.4a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
-              />
-            </svg>
-
-            <input
-              type="text"
-              placeholder="Search movies..."
-              className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-zinc-500"
-              value={title} onChange={(e) => setTitle(e.target.value)}
-             
-            />
-            <button
-    type="button"
-    onClick={()=> {GetMovieTitleFromSearchBar(title); setMenuOpen(false); }}
-    
-    className="ml-2 shrink-0 rounded-lg bg-amber-400 px-4 py-2 text-sm font-black uppercase tracking-wide text-zinc-950 transition-all duration-200 hover:bg-amber-300 active:scale-95"
-  >
-    Search
-  </button>
-
-          </div>
+         <SearchBar variant="mobile"/>
 
           {/* All movies */}
           <button
