@@ -25,3 +25,28 @@ export async function FetchAllMovies(): Promise<MovieType[]>
         return movies.Movie;
 
 }
+
+
+//fetch movie by category method
+export async function FetchMovieByCategory(category_name:string): Promise<MovieType[]> 
+{
+
+    //try to fetch all movies based on the given category
+    const data = await fetch(`http://localhost:3000/api/movies_by_category/${encodeURIComponent(category_name)}`);
+
+      //return an error message if fetch failed
+        if(!data.ok)
+        {
+            //retrieve the error message from backend
+            let errorMessage = await data.json();
+            throw new Error(errorMessage.message)
+        }
+
+        //convert data into json
+        const movies = await data.json();
+
+
+        //return the movies if all goes well
+        return movies.Movie;
+    
+}
