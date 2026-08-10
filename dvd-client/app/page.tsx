@@ -19,7 +19,7 @@ const HomePage = async ()=>{
       {/*Display the movie cards by mapping into movies array */}
       
       </>
-      <div className="grid grid-cols-2 gap-6 p-6 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid mt-10 grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {movies.map((movie)=>(
         <MovieCard key={movie.id} title={movie.title}
     director={movie.director}
