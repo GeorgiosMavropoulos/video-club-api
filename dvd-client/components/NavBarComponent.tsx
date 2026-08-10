@@ -4,11 +4,6 @@
 //import the react module
 import React, { useState, useEffect }  from "react";
 
-//import fetch all categories function from category service
-import {FetchAllCategories} from "@/services/category_service"
-
-//import category type
-import CategoryType  from "@/types/category_type";
 
 import Link from 'next/link';
 import Categories from "@/models/categories.model";
@@ -18,69 +13,19 @@ import { useRouter } from "next/navigation"; //import useRouter to change the ur
 //import search bar component
 import SearchBar from "./SearchBarComponent";
 
-
+//import categories component
+import CategoriesComponent from "./CategoriesComponent";
 
 //create the navbar component
 export function NavBarComponent()
 {
 
-    //method to get category name upon clicking on a category
-function GetClickedCategory(category_name:string)
-{
-    //get the clicked category and set its name in the UR
-    const category_in_url = router.push(`/?category=${encodeURIComponent(category_name)}`) 
-
-    return category_in_url;
-}
-
-
-
-
-
-
-const router = useRouter();//create an object to delegate useRouter module
-
-
-    //delegate a useState variable to set states for the errors and categories
-    const [error, setError] = useState<string |null>(null);
-    const [data, setData] = useState<CategoryType[]  | null>(null);
-
+     const [error, setError] = useState<string |null>(null);// error state
+   
     //state for the menu
     const [isMenuOpen, setMenuOpen] = useState(false);
 
-    //state for the title
-    const [title, setTitle] = useState("")
 
-
-    //function to load categories
-    async function LoadCategories(){
-         //try-catch to handle unexpected errors
-    try
-    {
-         //create a variable to delegate the retrieved categories using fetch categories method from category_service
-    const categories:CategoryType[] = await FetchAllCategories();
-
-    setData(categories);
-
-    }catch(e) //catch and throw the errors from backend
-    {
-        if(e instanceof Error)
-        {
-           setError(e.message);
-        }
-    }
-
-   
-
-    }
-
-    //using useEffect react's module to call the LoadCategories function when the navbar mounts
-    useEffect(()=>{
-
-        //call the LoadCategories function
-        LoadCategories();
-
-    }, [])
 
 
     //create the UI interfcace of the navbar
@@ -113,16 +58,7 @@ const router = useRouter();//create an object to delegate useRouter module
           </button>
 
           {/* Categories */}
-          {data?.map((category) => (
-            <button
-              key={category.id}
-              className="shrink-0 rounded-xl border border-white/10 bg-slate-800/70 px-5 py-2.5 text-base font-black uppercase tracking-wide text-zinc-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/40 hover:bg-slate-700 hover:text-amber-400 hover:shadow-lg hover:shadow-amber-400/10"
-              onClick={()=>GetClickedCategory(category.category_name)}
-           
-           >
-              {category.category_name}
-            </button>
-          ))}
+         <CategoriesComponent variant="desktop"/>
 
         </div>
 
@@ -170,18 +106,8 @@ const router = useRouter();//create an object to delegate useRouter module
 
           {/* Mobile categories */}
           <div className="flex flex-col gap-1 ">
-
-            {data?.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => GetClickedCategory(category.category_name)}
-                className="w-full rounded-xl px-4 py-3 cursor-pointer text-left text-sm font-black uppercase tracking-wide text-zinc-300 transition hover:bg-slate-800 hover:text-amber-400"
-                
-              >
-                {category.category_name}
-                  
-              </button>
-            ))}
+           <CategoriesComponent variant="mobile"/>
+           
 
           </div>
 
