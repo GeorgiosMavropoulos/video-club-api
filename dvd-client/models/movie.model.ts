@@ -386,14 +386,7 @@ public GetMoviesByCategory(category_name:string)
         .prepare('SELECT * FROM movies WHERE category_id = ?')
         .all(category_id);
 
-    //return an error message if no movie exists under this category
-    if(retrieve_movies.length === 0)
-    {
-        throw new AppError(
-            `Currently there aren't any movies in category: ${formattedCategoryName}`,
-            400
-        );
-    }
+ 
 
     //if at least one movie exists return it
     return retrieve_movies;
