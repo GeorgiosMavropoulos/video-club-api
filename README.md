@@ -1,4 +1,4 @@
-# 🎬 DVD Escape — Movie Management System
+# 🎬 DVD Escape  Movie Management System
 
 > **⚠️ Migration in progress:** This project is currently being migrated from the original **Node.js / Express application** to **Next.js**.
 > A new UI and new API endpoints are being developed inside Next.js. During the migration, some files and structures may temporarily look inconsistent until the migration is complete.
