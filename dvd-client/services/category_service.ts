@@ -1,0 +1,1 @@
+//this file contains all the code to fetch the backend endpoints which consider categories
