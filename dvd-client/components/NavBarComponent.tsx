@@ -22,6 +22,9 @@ export function NavBarComponent()
     const [error, setError] = useState<string |null>(null);
     const [data, setData] = useState<CategoryType[]  | null>(null);
 
+    //state for the menu
+    const [isMenuOpen, setMenuOpen] = useState(false);
+
 
     //function to load categories
     async function LoadCategories(){
@@ -55,118 +58,160 @@ export function NavBarComponent()
 
 
     //create the UI interfcace of the navbar
-    return(
-        <nav className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/95 shadow-2xl shadow-black/40 backdrop-blur-xl">
+    //create the UI interfcace of the navbar
+     return (
+    <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-slate-900/95 shadow-2xl shadow-black/40 backdrop-blur-xl">
 
-  <div className="mx-auto flex max-w-7xl items-center gap-6 px-6 py-4">
+      {/* Main navbar */}
+      <div className="flex w-full items-center gap-6 px-4 py-4 sm:px-6 lg:px-8">
 
-    {/* Logo */}
-    <div className="shrink-0">
-      <h1 className="text-2xl font-black tracking-tighter text-white sm:text-3xl">
-        DvD<span className="text-amber-400">Escape</span>
-      </h1>
+        {/* Logo */}
+        <div className="shrink-0">
+          <h1 className="text-2xl font-black tracking-tighter text-white sm:text-3xl">
+            DvD<span className="text-amber-400">Escape</span>
+          </h1>
 
-      <p className="hidden text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-500 sm:block">
-        Your movie collection
-      </p>
-    </div>
+          <p className="hidden text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-400 sm:block">
+            Your movie collection
+          </p>
+        </div>
 
-    {/* Divider */}
-    <div className="hidden h-10 w-px bg-white/10 lg:block" />
+        {/* Desktop categories */}
+        <div className="hidden flex-1 items-center justify-center gap-3 overflow-x-auto md:flex">
 
-    {/* Categories */}
-    <div className="flex flex-1 items-center gap-2 overflow-x-auto scrollbar-hide">
+          {/* All Movies */}
+          <button
+            className="shrink-0 rounded-xl bg-amber-400 px-5 py-2.5 text-base font-black uppercase tracking-wide text-zinc-950 shadow-lg shadow-amber-400/10 transition-all duration-200 hover:bg-amber-300"
+          >
+            All Movies
+          </button>
 
-      {/* All Movies */}
-      <Link
-      href='/'
-        className="shrink-0 rounded-xl bg-amber-400 px-4 py-2 text-sm font-black uppercase tracking-wide text-zinc-950 transition-all duration-200 hover:bg-amber-300 hover:shadow-lg hover:shadow-amber-400/20"
-      >
-        All Movies
-      </Link>
+          {/* Categories */}
+          {data?.map((category) => (
+            <button
+              key={category.id}
+              className="shrink-0 rounded-xl border border-white/10 bg-slate-800/70 px-5 py-2.5 text-base font-black uppercase tracking-wide text-zinc-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/40 hover:bg-slate-700 hover:text-amber-400 hover:shadow-lg hover:shadow-amber-400/10"
+            >
+              {category.category_name}
+            </button>
+          ))}
 
-      {/*Load all categories */}
+        </div>
 
-      {data?.map((categories)=>(
+        {/* Desktop search */}
+        <div className="hidden shrink-0 lg:block">
+          <div className="flex items-center rounded-xl border border-white/10 bg-slate-800/80 px-4 py-2.5 transition-all duration-200 focus-within:border-amber-400/50 focus-within:ring-2 focus-within:ring-amber-400/10">
 
-      <button
-      className="shrink-0 rounded-xl border border-white/10 bg-slate-800/70 px-4 py-2 text-sm font-black uppercase tracking-wide text-zinc-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/40 hover:bg-slate-700 hover:text-amber-400 hover:shadow-lg hover:shadow-amber-400/10"
-      key ={categories.id}>
-        {categories.category_name}     
-        
+            <svg
+              className="mr-2 h-5 w-5 text-zinc-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="m21 21-4.35-4.35m2.1-5.4a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
+              />
+            </svg>
 
-        </button>
-      ))}
+            <input
+              type="text"
+              placeholder="Search movies..."
+              className="w-56 bg-transparent text-base font-medium text-white outline-none placeholder:text-zinc-500"
+            />
 
-     
-    </div>
-
-    {/* Search */}
-    <div className="hidden shrink-0 md:block">
-      <div className="flex items-center rounded-xl border border-white/10 bg-slate-800/80 px-3 py-2 transition-all duration-200 focus-within:border-amber-400/50 focus-within:ring-2 focus-within:ring-amber-400/10">
-
-        {/* Search icon */}
-        <svg
-          className="mr-2 h-5 w-5 text-zinc-500"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+          </div>
+        </div>
+        {/* Mobile hamburger */}
+        <button
+          onClick={() => setMenuOpen(!isMenuOpen)}
+          className="ml-auto rounded-xl border border-white/10 bg-slate-800 p-2.5 text-zinc-200 shadow-md transition-all duration-200 hover:border-amber-400/40 hover:bg-slate-700 hover:text-amber-400 active:scale-95 md:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="m21 21-4.35-4.35m2.1-5.4a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
-          />
-        </svg>
-
-        <input
-          type="text"
-          placeholder="Search movies..."
-          className="w-36 bg-transparent text-sm font-medium text-white outline-none placeholder:text-zinc-500"
-        />
+          <svg
+            className="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
 
       </div>
-    </div>
 
-  </div>
+      {/* Mobile menu */}
+      {isMenuOpen && (
+        <div className="border-t border-white/10 bg-slate-900 px-4 py-4 shadow-xl md:hidden">
 
-  {/* Mobile search */}
-  <div className="px-6 pb-4 md:hidden">
-    <div className="flex items-center rounded-xl border border-white/10 bg-slate-800/80 px-3 py-2 focus-within:border-amber-400/50">
+          {/* Mobile search */}
+          <div className="mb-4 flex items-center rounded-xl border border-white/10 bg-slate-800/80 px-3 py-3 focus-within:border-amber-400/50">
 
-      <svg
-        className="mr-2 h-5 w-5 text-zinc-500"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="m21 21-4.35-4.35m2.1-5.4a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
-        />
-      </svg>
+            <svg
+              className="mr-2 h-5 w-5 text-zinc-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="m21 21-4.35-4.35m2.1-5.4a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"
+              />
+            </svg>
 
-      <input
-        type="text"
-        placeholder="Search movies..."
-        className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-zinc-500"
-      />
+            <input
+              type="text"
+              placeholder="Search movies..."
+              className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-zinc-500"
+            />
 
-    </div>
-  </div>
+          </div>
 
-  {/* Error */}
-  {error && (
-    <div className="border-t border-red-500/20 bg-red-950/40 px-6 py-2 text-center text-sm font-bold text-red-300">
-      {error}
-    </div>
-  )}
+          {/* All movies */}
+          <button
+            onClick={() => setMenuOpen(false)}
+            className="mb-2 w-full rounded-xl bg-amber-400 px-4 py-3 text-left text-sm font-black uppercase tracking-wide text-zinc-950 transition hover:bg-amber-300"
+          >
+            All Movies
+          </button>
 
-</nav>
-    )
+          {/* Mobile categories */}
+          <div className="flex flex-col gap-1 ">
+
+            {data?.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => setMenuOpen(false)}
+                className="w-full rounded-xl px-4 py-3 cursor-pointer text-left text-sm font-black uppercase tracking-wide text-zinc-300 transition hover:bg-slate-800 hover:text-amber-400"
+              >
+                {category.category_name}
+              </button>
+            ))}
+
+          </div>
+
+        </div>
+      )}
+
+      {/* Error */}
+      {error && (
+        <div className="border-t border-red-500/20 bg-red-950/50 px-4 py-2 text-center text-sm font-bold text-red-300">
+          {error}
+        </div>
+      )}
+
+    </nav>
+  );
    
    
 
