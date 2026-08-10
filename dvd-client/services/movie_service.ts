@@ -46,7 +46,9 @@ export async function FetchMovieByCategory(category_name:string): Promise<MovieT
         const movies = await data.json();
 
 
+       
+
         //return the movies if all goes well
-        return movies.Movie;
+        return movies.MovieModel;
     
 }

@@ -12,11 +12,24 @@ import CategoryType  from "@/types/category_type";
 
 import Link from 'next/link';
 import Categories from "@/models/categories.model";
+import { useRouter } from "next/navigation"; //import useRouter to change the url without reloading the page
+
 
 
 //create the navbar component
 export function NavBarComponent()
 {
+
+    //method to get category name upon clicking on a category
+function GetClickedCategory(category_name:string)
+{
+    //get the clicked category and set its name in the UR
+    const category_in_url = router.push(`/?category=${encodeURIComponent(category_name)}`) 
+
+    return category_in_url;
+}
+const router = useRouter();//create an object to delegate useRouter module
+
 
     //delegate a useState variable to set states for the errors and categories
     const [error, setError] = useState<string |null>(null);
@@ -82,8 +95,8 @@ export function NavBarComponent()
           {/* All Movies */}
           <button
             className="shrink-0 rounded-xl bg-amber-400 px-5 py-2.5 text-base font-black uppercase tracking-wide text-zinc-950 shadow-lg shadow-amber-400/10 transition-all duration-200 hover:bg-amber-300"
-          >
-            All Movies
+          ><Link href="/">All Movies</Link>
+            
           </button>
 
           {/* Categories */}
@@ -91,7 +104,9 @@ export function NavBarComponent()
             <button
               key={category.id}
               className="shrink-0 rounded-xl border border-white/10 bg-slate-800/70 px-5 py-2.5 text-base font-black uppercase tracking-wide text-zinc-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/40 hover:bg-slate-700 hover:text-amber-400 hover:shadow-lg hover:shadow-amber-400/10"
-            >
+              onClick={()=>GetClickedCategory(category.category_name)}
+           
+           >
               {category.category_name}
             </button>
           ))}
@@ -123,7 +138,7 @@ export function NavBarComponent()
             />
 
           </div>
-        </div>
+        </div>  
         {/* Mobile hamburger */}
         <button
           onClick={() => setMenuOpen(!isMenuOpen)}
@@ -191,10 +206,11 @@ export function NavBarComponent()
             {data?.map((category) => (
               <button
                 key={category.id}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => GetClickedCategory(category.category_name)}
                 className="w-full rounded-xl px-4 py-3 cursor-pointer text-left text-sm font-black uppercase tracking-wide text-zinc-300 transition hover:bg-slate-800 hover:text-amber-400"
+                
               >
-                {category.category_name}
+                  
               </button>
             ))}
 
