@@ -14,6 +14,8 @@ import Link from 'next/link';
 import Categories from "@/models/categories.model";
 import { useRouter } from "next/navigation"; //import useRouter to change the url without reloading the page
 
+//import movie model
+import MovieModel from "@/models/movie.model";
 
 
 //create the navbar component
@@ -28,6 +30,20 @@ function GetClickedCategory(category_name:string)
 
     return category_in_url;
 }
+
+
+
+
+
+//function to push movie title in the url in order to find a movie by its title 
+function GetMovieTitleFromSearchBar(title:string)
+{
+    const title_in_url = router.push(`/?title=${encodeURIComponent(title)}`);
+
+    return title_in_url;//return the title
+}
+
+
 const router = useRouter();//create an object to delegate useRouter module
 
 
@@ -37,6 +53,9 @@ const router = useRouter();//create an object to delegate useRouter module
 
     //state for the menu
     const [isMenuOpen, setMenuOpen] = useState(false);
+
+    //state for the title
+    const [title, setTitle] = useState("")
 
 
     //function to load categories
@@ -134,9 +153,16 @@ const router = useRouter();//create an object to delegate useRouter module
             <input
               type="text"
               placeholder="Search movies..."
+               value={title} onChange={(e) => setTitle(e.target.value)}
               className="w-56 bg-transparent text-base font-medium text-white outline-none placeholder:text-zinc-500"
             />
-
+                <button
+                    type="button"
+                     onClick={()=> {GetMovieTitleFromSearchBar(title); setMenuOpen(false); }}
+                    className="ml-3 rounded-lg bg-amber-400 px-4 py-2 text-sm font-black uppercase tracking-wide text-zinc-950 transition-all duration-200 hover:bg-amber-300 active:scale-95"
+                >
+                    Search
+                </button>
           </div>
         </div>  
         {/* Mobile hamburger */}
@@ -188,7 +214,17 @@ const router = useRouter();//create an object to delegate useRouter module
               type="text"
               placeholder="Search movies..."
               className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder:text-zinc-500"
+              value={title} onChange={(e) => setTitle(e.target.value)}
+             
             />
+            <button
+    type="button"
+    onClick={()=> {GetMovieTitleFromSearchBar(title); setMenuOpen(false); }}
+    
+    className="ml-2 shrink-0 rounded-lg bg-amber-400 px-4 py-2 text-sm font-black uppercase tracking-wide text-zinc-950 transition-all duration-200 hover:bg-amber-300 active:scale-95"
+  >
+    Search
+  </button>
 
           </div>
 
@@ -197,7 +233,7 @@ const router = useRouter();//create an object to delegate useRouter module
             onClick={() => setMenuOpen(false)}
             className="mb-2 w-full rounded-xl bg-amber-400 px-4 py-3 text-left text-sm font-black uppercase tracking-wide text-zinc-950 transition hover:bg-amber-300"
           >
-            All Movies
+           <Link href="/">All Movies</Link>
           </button>
 
           {/* Mobile categories */}
@@ -210,6 +246,7 @@ const router = useRouter();//create an object to delegate useRouter module
                 className="w-full rounded-xl px-4 py-3 cursor-pointer text-left text-sm font-black uppercase tracking-wide text-zinc-300 transition hover:bg-slate-800 hover:text-amber-400"
                 
               >
+                {category.category_name}
                   
               </button>
             ))}

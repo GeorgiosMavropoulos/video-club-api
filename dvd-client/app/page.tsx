@@ -6,11 +6,12 @@ import {MovieCard}  from "@/components/MovieCardComponent";
 import MovieType from "@/types/movie_type"
 
 //import fetch all movies method from MovieService
-import {FetchAllMovies,FetchMovieByCategory} from '@/services/movie_service';
+import {FetchAllMovies,FetchMovieByCategory, SearchByTitle} from '@/services/movie_service';
+
 
 //create an interface to get the url
 interface UrlProps {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string, title?: string }>;
 }
 
 const HomePage = async ({searchParams}:UrlProps)=>{
@@ -20,13 +21,25 @@ const HomePage = async ({searchParams}:UrlProps)=>{
 
  let movies: MovieType[] = [];
 
-  //get the url parameters if any
-  const current_url = resolveParams.category;
-  if(current_url)
+  //object to store params from url when they have category name
+
+  const category_url = resolveParams.category;
+
+  //object to store params from url when they have a movie title
+  const movie_title_url = resolveParams.title
+  
+  
+  //get the
+  if(category_url)
   {
-    movies = await FetchMovieByCategory(current_url);
+    movies = await FetchMovieByCategory(category_url);
 
 
+  }
+  else if(movie_title_url)
+  {
+    movies = await SearchByTitle(movie_title_url);
+    
   }
   else
   {
@@ -34,6 +47,8 @@ const HomePage = async ({searchParams}:UrlProps)=>{
   movies = await FetchAllMovies();
   }
 
+    
+  
 
 if (movies.length === 0) {
   return (
@@ -44,7 +59,7 @@ if (movies.length === 0) {
         </h2>
 
         <p className="mt-2 text-lg font-medium text-slate-400">
-          There aren't any movies under the category "{current_url}"
+          Cannot find what you are looking for. Please try again.
         </p>
       </div>
     </div>

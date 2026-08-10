@@ -25,3 +25,5 @@ export async function FetchAllCategories():Promise<CategoryType[]>
    //return the categories
    return categories.Categories;
 }
+
+

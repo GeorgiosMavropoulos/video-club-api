@@ -52,3 +52,30 @@ export async function FetchMovieByCategory(category_name:string): Promise<MovieT
         return movies.MovieModel;
     
 }
+
+
+//fetch movie by title method in order to make the search bar functional
+export async function SearchByTitle(title:string) 
+{
+
+     //try to fetch all movies based on the given category
+    const data = await fetch(`http://localhost:3000/api/search_movie_by_title/${encodeURIComponent(title)}`);
+
+    //return an error message if fetch failed
+        if(!data.ok)
+        {
+            //retrieve the error message from backend
+            let errorMessage = await data.json();
+            throw new Error(errorMessage.message)
+        }
+
+        //convert data into json
+        const movies = await data.json();
+
+
+       
+
+        //return the movies if all goes well
+        return movies.MovieModel;
+    
+}
