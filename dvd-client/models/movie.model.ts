@@ -343,11 +343,7 @@ public SearchMovieByTitle(title:string)
    //execute the query
    const movies = database.prepare(`Select *FROM movies where title LIKE ?`).all(`%${formattedTitle}%`);
 
-   //return an error message if movie does not exist
-   if(movies.length === 0)
-   {
-     throw new AppError(`The movie ${formattedTitle} does not exist`,400);
-   }
+   
 
    //if all goes well return the movie
    return movies;
