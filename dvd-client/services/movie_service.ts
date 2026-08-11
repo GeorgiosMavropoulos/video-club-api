@@ -54,6 +54,31 @@ export async function FetchMovieByCategory(category_name:string): Promise<MovieT
 }
 
 
+//method to fetch movie by id
+export async function FetchMovieById(id:number)
+{
+    const data = await fetch(`http://localhost:3000/api/movies/${id}`);
+
+
+     const text = await data.text();
+
+      //return an error message if fetch failed
+        if(!data.ok)
+        {
+            //retrieve the error message from backend
+            let errorMessage = await data.json();
+            throw new Error(errorMessage.message)
+        }
+
+           //convert data into json
+       
+    const movie = JSON.parse(text);
+
+          //return the movie if all goes well
+        return movie.MovieModel;
+}
+
+
 //fetch movie by title method in order to make the search bar functional
 export async function SearchByTitle(title:string) 
 {
@@ -149,7 +174,7 @@ export async function CreateMovie(title:string,director:string,date:string,plot:
 
 
 //function to update a movie
-export async function UpdateMovie(id:string,title:string,director:string,date:string,plot:string,genre:string,image:string)
+export async function UpdateMovie(id:number,title:string,director:string,date:string,plot:string,genre:string,image:string)
 {
   //fetch post method
     const data = await fetch(`http://localhost:3000/api/movies/${id}`, {

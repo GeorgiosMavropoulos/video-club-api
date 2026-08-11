@@ -16,7 +16,7 @@ import MovieModel from '@/models/movie.model';
 //create a type of movie body since I am going to need it to create the PUT endpoint
 type MovieBody = {
     movie_id:number;
-    category_id: number;
+    
     title: string;
     director: string;
     date: string;
@@ -345,11 +345,11 @@ export async function PUT(req:NextRequest, {params}:RouteContext)
 
           
           //create the movie's array
-          const {category_id, title, director ,date,plot,genre,image} = body;
+          const {title, director ,date,plot,genre,image} = body;
 
           //return an error message if an input is missing
                
-            if (!category_id || !title || !director || !date || !plot || !genre || !image) {
+            if (!title || !director || !date || !plot || !genre || !image) {
         return NextResponse.json(
             { message: "Please provide all movie fields" },
             { status: 400 }
@@ -362,7 +362,7 @@ export async function PUT(req:NextRequest, {params}:RouteContext)
     const update_movie = new MovieModel();
 
     //call the update_movie function and delegate the result into an object
-    const updated_movie = await update_movie.UpdateMovie(movie_id,category_id, title, director ,date,plot,genre,image)
+    const updated_movie = await update_movie.UpdateMovie(movie_id, title, director ,date,plot,genre,image)
 
     //return an error message if query fails
     if(!updated_movie)
