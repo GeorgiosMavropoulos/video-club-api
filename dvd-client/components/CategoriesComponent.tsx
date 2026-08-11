@@ -11,7 +11,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 // import fetch all categories function from category service
-import { FetchAllCategories } from "@/services/category_service";
+import { DeleteCategory, FetchAllCategories } from "@/services/category_service";
 
 // import category type
 import CategoryType from "@/types/category_type";
@@ -71,12 +71,33 @@ export default function Categories({ variant }: CategoriesProps) {
 
 
   //handle delete category
-  const handleDelete = async (category_id)=>{
+  const handleDelete = async (category_name:string)=>{
+
+
+    const confirmed = window.confirm(
+        "Are you sure you want to delete this category?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
 
     //try-catch to handle errors
     try
     {
+      
       //call delete category method
+      await DeleteCategory(category_name);
+
+       
+
+      //remove category from UI
+        setData((currentData) =>
+            currentData
+                ? currentData.filter((category) => category_name !== category_name)
+                : []
+        );
+      
 
 
     }catch(e)
@@ -111,7 +132,7 @@ return (
         {/* Delete button */}
         <button
           type="button"
-          onClick={() => handleDelete(category.id)}
+          onClick={() => handleDelete(category.category_name)}
           className="absolute -right-1 -top-1 hidden h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-black text-white group-hover:flex hover:bg-red-400"
         >
           ×
