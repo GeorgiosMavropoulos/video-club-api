@@ -3,7 +3,8 @@
 //create a movie Props interface. this contains all movie's data that will be displayed in frontend
 type MovieType=
 {
-   
+    id:number;
+    category_id:number;
     title:string;
     director:string;
     date:string;

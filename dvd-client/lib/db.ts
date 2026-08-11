@@ -19,7 +19,6 @@ const globalForDb = globalThis as unknown as {
 //create the db path object to store the database
 const dbPath = path.join(process.cwd() , process.env.SQLITE_DB_PATH || '');
 
- 
 //declare a function to intialize DB
 const connectToDatabase =  () =>{
 
@@ -54,11 +53,10 @@ const connectToDatabase =  () =>{
 
     //return a success message if connection has been established
     console.log('Success, connection was established');
-    }catch(e) //log errors if db failed to get initialized
-    {
-        console.log(`Error connecting to database"${e}`);
-
-    }
+    }catch (e) {
+    console.error("Error connecting to database:", e);
+    throw e;
+}
    //return the connection
    return globalForDb.db;
 
