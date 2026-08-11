@@ -4,6 +4,9 @@ import Image from 'next/image'
 
 import DeleteButtonComponent from './DeleteButtonComponent';
 
+//import update movie button
+import UpdateButtonComponent from './UpdateMovieButtonComponent';
+
 //create a movie props object
 interface MovieProps
 {
@@ -57,9 +60,10 @@ return (
       {plot}
     </p>
 
-    <div className="mt-3 flex justify-end border-t border-white/[0.08] pt-3">
-      <DeleteButtonComponent movieId={id} />
-    </div>
+    <div className="mt-2 flex items-center justify-between border-t border-white/[0.1] pt-4">
+  <UpdateButtonComponent movieId={id} />
+  <DeleteButtonComponent movieId={id} />
+</div>
   </div>
 </article>
 );
