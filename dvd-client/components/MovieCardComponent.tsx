@@ -25,57 +25,46 @@ export async function MovieCard({id,title,director,date,plot,genre,image}:MovieP
 {
  
     //create the card
+
 return (
-  <article className="group overflow-hidden rounded-2xl bg-zinc-800 shadow-xl ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:ring-white/20">
+<article className="group flex flex-col overflow-hidden rounded-[10px] bg-[#15171f] ring-1 ring-white/[0.08] transition-all duration-300 hover:-translate-y-1 hover:ring-amber-400/30 hover:shadow-2xl hover:shadow-black/60">
 
-    {/* Poster */}
-    <div className="relative aspect-[4/3] overflow-hidden">
-      <Image
-        src={image}
-        alt={title}
-        fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-        className="object-cover transition duration-500 group-hover:scale-105"
-      />
+  <div className="relative aspect-[2/2.4] w-full overflow-hidden bg-black">
+    <Image
+      src={image}
+      alt={title}
+      fill
+      sizes="(max-width: 540px) 100vw, (max-width: 1024px) 33vw, 25vw"
+      className="object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+  </div>
+
+  <div className="flex flex-1 flex-col px-4 pb-3.5 pt-4">
+    <h2 className="truncate text-[22px] font-bold leading-tight text-[#f1ede4]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+      {title}
+    </h2>
+
+    <div className="mt-2 mb-2 flex items-center gap-2">
+      <span className="rounded-[4px] border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+        {genre}
+      </span>
+      <span className="text-xs font-semibold tabular-nums text-zinc-400">{date}</span>
     </div>
 
-    {/* Movie Information */}
-    <div className="bg-slate-800">
+    <p className="mb-2 truncate text-xs italic text-zinc-400">{director}</p>
 
-      {/* Title */}
-      <h2 className="text-2xl font-black leading-tight tracking-tight text-white">
-        {title}
-      </h2>
+    <p className="line-clamp-2 min-h-[38px] text-[12.5px] leading-relaxed text-zinc-500">
+      {plot}
+    </p>
 
-      {/* Genre & Date */}
-      <div className="mt-3 flex items-center gap-3">
-        <span className="rounded-lg bg-amber-400 px-3 py-1 text-sm font-black uppercase tracking-wide text-zinc-950">
-          {genre}
-        </span>
-
-        <span className="text-lg font-bold text-amber-400">
-          {date}
-        </span>
-      </div>
-
-      {/* Director */}
-      <p className="mt-4 text-lg font-bold text-zinc-100">
-        {director}
-      </p>
-
-      {/* Plot */}
-      <p className="mt-3 line-clamp-3 text-base font-medium leading-6 text-zinc-300">
-        {plot}
-      </p>
-
-       <div className="flex items-center justify-center">
-        <DeleteButtonComponent movieId={id} />
-      </div>
-      
+    <div className="mt-3 flex justify-end border-t border-white/[0.08] pt-3">
+      <DeleteButtonComponent movieId={id} />
     </div>
+  </div>
+</article>
+);
 
-  </article>
-)
+
 
 
 }
