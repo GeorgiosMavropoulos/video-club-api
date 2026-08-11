@@ -15,6 +15,7 @@ import SearchBar from "./SearchBarComponent";
 
 //import categories component
 import CategoriesComponent from "./CategoriesComponent";
+import AddCategoryButtonComponent from "./AddCategoryButtonComponent";
 
 //create the navbar component
 export function NavBarComponent()
@@ -67,6 +68,9 @@ export function NavBarComponent()
         <Link href="/add_movie" className="hidden shrink-0 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-black uppercase tracking-wide text-white shadow-lg shadow-emerald-500/10 transition-all duration-200 hover:bg-emerald-400 active:scale-95 md:block" >
          + Add Movie 
          </Link>
+
+         {/*Add Category button */}
+         <AddCategoryButtonComponent/>
 
 
         {/* Desktop search */}
