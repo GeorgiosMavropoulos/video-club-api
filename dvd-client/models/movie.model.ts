@@ -199,7 +199,7 @@ public CreateMovie(
     //Update movie method
 public UpdateMovie(
     movie_id: number,
-    category_id: number,
+    
     title: string,
     director: string,
     date: string,
@@ -218,11 +218,25 @@ public UpdateMovie(
     }
 
 
-    //validate if the genre matches with a category_id from DB
-    if(!this.Validate_CategoryId_Match_Genre(category_id, genre))
+        // Find category using genre
+    const category = database
+        .prepare(`
+            SELECT id
+            FROM categories
+            WHERE category_name = ?
+        `)
+        .get(this.FormatText(genre)) as { id: number } | undefined;
+
+    // Genre/category does not exist
+    if (!category)
     {
-        throw new AppError("The category/genre you are looking for does not exist",404);
+        throw new AppError(
+            "The selected genre does not exist",
+            404
+        );
     }
+
+
 
 
     //validate that title is not duplicated
@@ -245,10 +259,22 @@ public UpdateMovie(
 
 
     //create an object to delegate the query
+    // Update movie
     const update_movie = database
-        .prepare(`Update movies set category_id =?, title =?, director =?, date =?, plot=?, genre=?,image=? where id = ?`)
+        .prepare(`
+            UPDATE movies
+            SET
+                category_id = ?,
+                title = ?,
+                director = ?,
+                date = ?,
+                plot = ?,
+                genre = ?,
+                image = ?
+            WHERE id = ?
+        `)
         .run(
-            category_id,
+            category.id,
             formattedTitle,
             formattedDirector,
             date,
@@ -257,7 +283,6 @@ public UpdateMovie(
             image,
             movie_id
         );
-
 
     //if all goes well return the update_movie object
     return update_movie;
