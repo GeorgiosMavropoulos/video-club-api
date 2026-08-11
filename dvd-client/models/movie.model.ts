@@ -122,48 +122,78 @@ class MovieModel {
 
 
     //method to create a new movie
-    public CreateMovie(category_id:number,title:string,director:string, date:string, plot:string, genre:string,image:string)
+// method to create a new movie
+public CreateMovie(
+    title: string,
+    director: string,
+    date: string,
+    plot: string,
+    genre: string,
+    image: string
+)
+{
+    const database = this.GetDataBase();
+
+    // Check if movie title already exists
+    const movie_title = database
+        .prepare('SELECT * FROM movies WHERE title = ?')
+        .get(title);
+
+    if (movie_title)
     {
-
-            //create a DB object if connection is active, else the helper method below will return an error
-           const database = this.GetDataBase();
-
-     
-        //return an error message if movie's title is duplicated
-        const movie_title = database.prepare('Select *FROM movies where title = ?').get(title);
-
-        if(movie_title)
-        {
-            throw new AppError("There's another movie with the same title",409);
-
-        }
-
-        //search if category id exists and genre matches with a category name. category needs to has a correct category id + category_name
-        const category_exists= database.prepare('Select *FROM categories where id = ? and category_name = ?').get(category_id,genre);
-
-        //return an error message if category id does not exists
-        if(!category_exists)
-        {
-            throw new AppError("The category does not exists",404);
-        }
-
-        
-     
-           //create an object to delegate the query
-    const create_movie = database.prepare(`Insert into movies (category_id, title, director, date, plot, genre, image) values (?,?,?,?,?,?,?)`).run(category_id,title,director,date,plot,genre,image);
-
-
-     
-
-      //return an error message if something goes wrong
-      if (create_movie.changes === 0) {
-      throw new AppError("Movie could not be created", 500);
-}
-
-  //if all goes well return the object
-    return create_movie;
-
+        throw new AppError(
+            "There's another movie with the same title",
+            409
+        );
     }
+
+    // Find category by genre
+    const category = database
+        .prepare(`
+            SELECT id
+            FROM categories
+            WHERE category_name = ?
+        `)
+        .get(this.FormatText(genre)) as { id: number } | undefined;
+
+     
+
+    // Genre/category does not exist
+    if (!category)
+    {
+        throw new AppError(
+            "The selected genre does not exist",
+            404
+        );
+    }
+
+    // Create movie using the category ID found in the database
+    const create_movie = database
+        .prepare(`
+            INSERT INTO movies
+            (category_id, title, director, date, plot, genre, image)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        `)
+        .run(
+            category.id,
+            title,
+            director,
+            date,
+            plot,
+            genre,
+            image
+        );
+
+    if (create_movie.changes === 0)
+    {
+        throw new AppError(
+            "Movie could not be created",
+            500
+        );
+    }
+
+    return create_movie;
+}
 
 
     //Update movie method
