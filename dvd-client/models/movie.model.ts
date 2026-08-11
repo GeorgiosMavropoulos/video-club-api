@@ -112,12 +112,7 @@ class MovieModel {
         //create an object to store the retrived movies
         const movies = database ? database.prepare('Select * From movies').all() : [];
 
-        //return an error message if no movie exists
-        if(movies.length === 0)
-        {
-            throw new AppError("Currently there aren't any movies available", 404);
-
-        }
+      
 
          return movies;//return movies if all goes well
        

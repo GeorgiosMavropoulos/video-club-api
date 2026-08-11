@@ -14,4 +14,4 @@ type MovieType=
 
 }
 
-export default MovieProps;
+export default MovieType;
