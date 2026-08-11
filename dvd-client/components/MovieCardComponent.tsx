@@ -2,10 +2,12 @@
 
 import Image from 'next/image'
 
+import DeleteButtonComponent from './DeleteButtonComponent';
 
 //create a movie props object
 interface MovieProps
 {
+    id: number;
     title:string;
     director:string;
     date:string;
@@ -19,7 +21,7 @@ interface MovieProps
 
 
 //create the component function
-export async function MovieCard({title,director,date,plot,genre,image}:MovieProps)
+export async function MovieCard({id,title,director,date,plot,genre,image}:MovieProps)
 {
  
     //create the card
@@ -66,8 +68,10 @@ return (
         {plot}
       </p>
 
-   
-
+       <div className="flex items-center justify-center">
+        <DeleteButtonComponent movieId={id} />
+      </div>
+      
     </div>
 
   </article>

@@ -79,3 +79,32 @@ export async function SearchByTitle(title:string)
         return movies.MovieModel;
     
 }
+
+
+//delete movie method
+export async function DeleteMovie(id:number)
+{
+    //try to fetch delete method
+    const data = await fetch(`http://localhost:3000/api/movies/${id}`, {
+        method: 'DELETE',
+      });
+
+    //return an error message if fetch failed
+        if(!data.ok)
+        {
+            //retrieve the error message from backend
+            let errorMessage = await data.json();
+            throw new Error(errorMessage.message)
+        }
+
+        //return a delete confirmation
+        const result  = await data.json()
+        alert(result.message || 'Item deleted successfully!');
+
+
+
+        //Refresh the page or update state to reflect the change
+      window.location.reload(); 
+
+
+}

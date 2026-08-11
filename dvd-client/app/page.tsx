@@ -8,7 +8,8 @@ import MovieType from "@/types/movie_type"
 //import fetch all movies method from MovieService
 import {FetchAllMovies,FetchMovieByCategory, SearchByTitle} from '@/services/movie_service';
 
-
+//import DeleteButtonComponent
+import DeleteButtonComponent  from "@/components/DeleteButtonComponent";
 //create an interface to get the url
 interface UrlProps {
   searchParams: Promise<{ category?: string, title?: string }>;
@@ -52,14 +53,14 @@ const HomePage = async ({searchParams}:UrlProps)=>{
 
 if (movies.length === 0) {
   return (
-    <div className="flex min-h-[50vh] items-center justify-center px-6">
-      <div className="rounded-2xl border border-white/10 bg-slate-800 px-8 py-10 text-center shadow-xl">
-        <h2 className="text-2xl font-black text-white">
+   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+     <div className="w-full max-w-2xl rounded-2xl bg-slate-900 p-8 shadow-2xl">
+        <h2 className="text-2xl text-center font-black text-white">
           No movies found
         </h2>
 
-        <p className="mt-2 text-lg font-medium text-slate-400">
-          Cannot find what you are looking for. Please try again.
+        <p className="mt-2 text-lg text-center font-medium text-slate-400">
+          It seems there aren't any movies available at the moment.
         </p>
       </div>
     </div>
@@ -76,15 +77,24 @@ if (movies.length === 0) {
       </>
       
       <div className="grid mt-10 grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {movies.map((movie)=>(
-        <MovieCard key={movie.id} title={movie.title}
-    director={movie.director}
-    date={movie.date}
-    plot={movie.plot}
-    genre={movie.genre}
-    image={movie.image}/>
+  {movies.map((movie) => (
+  <div key={movie.id}>
+    <MovieCard
+      id={movie.id}
+      title={movie.title}
+      director={movie.director}
+      date={movie.date}
+      plot={movie.plot}
+      genre={movie.genre}
+      image={movie.image}
+    />
+
+  </div>
+))}
+
+     
       
-      ))}
+
      </div> 
   </main>
 
