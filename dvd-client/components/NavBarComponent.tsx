@@ -62,8 +62,16 @@ export function NavBarComponent()
 
         </div>
 
+        
+        {/* Desktop Add Movie */} 
+        <Link href="/add_movie" className="hidden shrink-0 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-black uppercase tracking-wide text-white shadow-lg shadow-emerald-500/10 transition-all duration-200 hover:bg-emerald-400 active:scale-95 md:block" >
+         + Add Movie 
+         </Link>
+
+
         {/* Desktop search */}
         <SearchBar variant="desktop"/>
+
 
         {/* Mobile hamburger */}
         <button
@@ -95,6 +103,10 @@ export function NavBarComponent()
 
           {/* Mobile search */}
          <SearchBar variant="mobile"/>
+
+         {/* Add Movie */} <Link href="/add_movie" onClick={() => setMenuOpen(false)} className="mb-3 mt-4 block w-full rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-black uppercase tracking-wide text-white transition hover:bg-emerald-400 active:scale-95" > 
+         + Add Movie
+          </Link>
 
           {/* All movies */}
           <button

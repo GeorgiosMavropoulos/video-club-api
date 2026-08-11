@@ -234,13 +234,13 @@ export async function POST(req:NextRequest)
     {
           //create the body 
           const body:MovieBody  = await req.json();
-
+console.log("BODY RECEIVED:", body);
           //create the movie's array
-          const {category_id, title, director ,date,plot,genre,image} = body;
+          const { title, director ,date,plot,genre,image} = body;
 
 
           //return an error message if inputs are empty
-          if (!category_id || !title || !director || !date || !plot || !genre || !image) {
+          if ( !title || !director || !date || !plot || !genre || !image) {
     return NextResponse.json(
         { message: "Please provide all movie fields" },
         { status: 400 }
@@ -252,7 +252,7 @@ export async function POST(req:NextRequest)
     const movie_create = new MovieModel();
 
     //call the function to create the movie. functional handles all errors, and catch block returns them
-    const create_new_movie = await movie_create.CreateMovie(category_id, title, director ,date,plot,genre,image);
+    const create_new_movie = await movie_create.CreateMovie(title, director ,date,plot,genre,image);
 
     //if all goes well return a success message
     return NextResponse.json({message:'Success, movie created',MovieModel:create_new_movie},{status:201});

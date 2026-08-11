@@ -108,3 +108,33 @@ export async function DeleteMovie(id:number)
 
 
 }
+
+
+//method to create a new movie
+export async function CreateMovie(title:string,director:string,date:string,plot:string,genre:string,image:string)
+{
+    //fetch post method
+    const data = await fetch('http://localhost:3000/api/movies', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json', // Critical for sending JSON
+        },
+        body: JSON.stringify({
+         
+          title: title,
+          director: director,
+          date:date,
+          plot:plot,
+          genre:genre,
+          image:image
+        }),
+      });
+
+       const result = await data.json(); //get the result
+
+       //return the success message
+       alert(result.message ||'Movie added!');
+               //Refresh the page or update state to reflect the change
+      window.location.reload(); 
+
+}
