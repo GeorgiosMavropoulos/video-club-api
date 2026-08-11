@@ -8,6 +8,8 @@ import React  from "react";
 
 import {useState, useEffect, SubmitEvent} from 'react';
 
+//import add category method
+import { AddCategory } from '@/services/category_service';
 ///create the btn component
 export default function AddCategoryButtonComponent(){
 
@@ -23,11 +25,16 @@ export default function AddCategoryButtonComponent(){
     //handle delete function
         const AddCategoryForm = async (e: React.SubmitEvent<HTMLFormElement>) =>
         {
-            e.preventDefault
+            e.preventDefault();
+
+            //clearn previous errors
+
+            setError("");
            //try catch method to handle errors
            try
            {
-
+                //add category method
+                const category = await AddCategory(categoryName)
 
             // Close modal 
             setopenAddCategoryForm(false); // Clear input 
@@ -39,6 +46,9 @@ export default function AddCategoryButtonComponent(){
             if(e instanceof Error)
             {
                 setError(e.message);
+
+                //clean input upon errors
+                 setCategoryName("");
             }
 
            }
@@ -76,6 +86,14 @@ export default function AddCategoryButtonComponent(){
                 Category Name 
                 </label>
                 <input type="text" value={categoryName} onChange={(e) => setCategoryName(e.target.value)} placeholder="e.g. Comedy" required className="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-white outline-none placeholder:text-zinc-500 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20" />
+              
+              {/*Error messages */}
+                {error && (
+                    <p className="mt-2 rounded-lg bg-red-500/10 p-3 text-center text-sm font-bold text-red-400">
+                        {error}
+                    </p>
+                )}
+              
                 </div>
                  {/* Buttons */}
                   <div className="flex gap-3 pt-2"> 

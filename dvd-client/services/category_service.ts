@@ -27,3 +27,43 @@ export async function FetchAllCategories():Promise<CategoryType[]>
 }
 
 
+//add category function
+export async function AddCategory(category_name:string) 
+{
+  
+
+   //fetch add category endpoint
+   const data = await fetch('http://localhost:3000/api/categories',{
+      method: 'POST',
+      headers: {
+          'Content-Type': 'application/json', // Critical for sending JSON
+        },
+
+   body: JSON.stringify({
+         
+          category_name: category_name
+          
+        }),
+      });
+
+      
+       //return an error message if fetch failed
+        if(!data.ok)
+        {
+            //retrieve the error message from backend
+            let errorMessage = await data.json();
+            throw new Error(errorMessage.message)
+        }
+
+       const result = await data.json(); //get the result
+
+       //return the success message
+       alert(result.message ||'Category created with success!');
+               //Refresh the page or update state to reflect the change
+   
+
+
+   
+}
+
+
