@@ -66,4 +66,32 @@ export async function AddCategory(category_name:string)
    
 }
 
+//create delete category method
+export async function DeleteCategory(category_name:string)
+{
+       //try to fetch delete method
+    const data = await fetch(`http://localhost:3000/api/categories/${category_name}`, {
+        method: 'DELETE',
+      });    
+
+
+      //return an error message if fetch failed
+        if(!data.ok)
+        {
+            //retrieve the error message from backend
+            let errorMessage = await data.json();
+            throw new Error(errorMessage.message)
+        }
+
+       const result = await data.json(); //get the result
+
+       //return the success message
+       alert(result.message ||'Category has been deleted with success!');
+               //Refresh the page or update state to reflect the change
+                  
+      window.location.reload(); 
+   
+
+}
+
 
