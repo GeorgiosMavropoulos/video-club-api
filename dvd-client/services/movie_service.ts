@@ -130,10 +130,56 @@ export async function CreateMovie(title:string,director:string,date:string,plot:
         }),
       });
 
+       //return an error message if fetch failed
+        if(!data.ok)
+        {
+            //retrieve the error message from backend
+            let errorMessage = await data.json();
+            throw new Error(errorMessage.message)
+        }
+
        const result = await data.json(); //get the result
 
        //return the success message
        alert(result.message ||'Movie added!');
+               //Refresh the page or update state to reflect the change
+      window.location.reload(); 
+
+}
+
+
+//function to update a movie
+export async function UpdateMovie(id:string,title:string,director:string,date:string,plot:string,genre:string,image:string)
+{
+  //fetch post method
+    const data = await fetch(`http://localhost:3000/api/movies/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json', // Critical for sending JSON
+        },
+        body: JSON.stringify({
+         
+          title: title,
+          director: director,
+          date:date,
+          plot:plot,
+          genre:genre,
+          image:image
+        }),
+      });
+
+       //return an error message if fetch failed
+        if(!data.ok)
+        {
+            //retrieve the error message from backend
+            let errorMessage = await data.json();
+            throw new Error(errorMessage.message)
+        }
+
+         const result = await data.json(); //get the result
+
+            //return the success message
+       alert(result.message ||'Movie updated!');
                //Refresh the page or update state to reflect the change
       window.location.reload(); 
 
