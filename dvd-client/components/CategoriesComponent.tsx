@@ -69,11 +69,35 @@ export default function Categories({ variant }: CategoriesProps) {
     );
   }
 
-  return (
-    <>
-      {data?.map((category) => (
+
+  //handle delete category
+  const handleDelete = async (category_id)=>{
+
+    //try-catch to handle errors
+    try
+    {
+      //call delete category method
+
+
+    }catch(e)
+    {
+      if(e instanceof Error)
+      {
+        setError(e.message);
+
+      }
+    }
+  }
+
+return (
+  <>
+    {data?.map((category) => (
+      <div
+        key={category.id}
+        className="group relative flex items-center"
+      >
+        {/* Category */}
         <button
-          key={category.id}
           onClick={() => GetClickedCategory(category.category_name)}
           className={
             variant === "desktop"
@@ -83,8 +107,18 @@ export default function Categories({ variant }: CategoriesProps) {
         >
           {category.category_name}
         </button>
-      ))}
-    </>
-  );
+
+        {/* Delete button */}
+        <button
+          type="button"
+          onClick={() => handleDelete(category.id)}
+          className="absolute -right-1 -top-1 hidden h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-black text-white group-hover:flex hover:bg-red-400"
+        >
+          ×
+        </button>
+      </div>
+    ))}
+  </>
+);
 }
 
